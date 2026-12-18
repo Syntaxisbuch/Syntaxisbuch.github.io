@@ -194,7 +194,8 @@
       EBENEN.forEach(e => eintraege.push({ art: "Ebene", titel: e.titel, unter: `${e.unter} · ${e.z} m`, href: e.href, gew: 3 }));
       eintraege.push(
         { art: "Seite", titel: "Lizenz und Nutzung", unter: "Was erlaubt ist, was nicht", href: "lizenz.html", gew: 2 },
-        { art: "Seite", titel: "Impressum und Haftungsausschluss", unter: "Kontakt, Urheber, neurale Assistenz", href: "impressum.html", gew: 2 }
+        { art: "Seite", titel: "Impressum und Haftungsausschluss", unter: "Kontakt, Urheber, neurale Assistenz", href: "impressum.html", gew: 2 },
+        { art: "Seite", titel: "Downloads", unter: "Alle Dateien: PDF, EPUB und ODT", href: "downloads.html", gew: 3 }
       );
       try {
         const [werke, stadt, wz, gf, f404] = await Promise.all([
@@ -209,6 +210,9 @@
           (r.baende || []).forEach(b => eintraege.push({
             art: r.kennung + "-" + (b.nr || ""), titel: b.titel,
             unter: (b.fall || b.inhalt || "").slice(0, 96), href: r.seite, gew: 2
+          }));
+          (r.ausgaben || []).forEach(a => eintraege.push({
+            art: "Ausgabe", titel: a.titel, unter: [a.unter, a.stand].filter(Boolean).join(" · "), href: "downloads.html#dl-" + r.id, gew: 3
           }));
           (r.sammelbaende || []).forEach(s => eintraege.push({
             art: "AU-" + s.sektion, titel: s.titel, unter: s.unter, href: "autopsien.html#sammelband", gew: 3
@@ -355,4 +359,20 @@
     });
   };
   (window.requestIdleCallback || (f => setTimeout(f, 200)))(abgleich);
+})();
+
+
+/* ---------- Schaubilder am Handy größer zeigen ----------
+   Die Schrift im Höhenschnitt und im Aufriss ist bei 390 px Breite nur wenige Pixel hoch. Der Knopf (nur am Handy sichtbar,
+   siehe .zoomknopf im CSS) stellt das Bild auf feste Breite; der Rahmen lässt sich dann seitlich schieben. */
+(() => {
+  document.querySelectorAll(".zoomknopf").forEach(knopf => {
+    const rahmen = document.getElementById(knopf.getAttribute("aria-controls"));
+    if (!rahmen) return;
+    knopf.addEventListener("click", () => {
+      const gross = rahmen.classList.toggle("gross");
+      knopf.setAttribute("aria-pressed", String(gross));
+      knopf.textContent = gross ? "Kleiner zeigen" : "Größer zeigen";
+    });
+  });
 })();

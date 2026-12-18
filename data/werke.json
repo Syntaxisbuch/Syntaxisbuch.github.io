@@ -1,9 +1,9 @@
 {
  "meta": {
-  "stand": "2026-10",
+  "stand": "2026-12",
   "autor": "Gerald Glaser",
   "kontakt": "Syntaxis_Buch@pm.me",
-  "hinweis": "Diese Datei steuert die gesamte Website. Ein neues Werk wird hier eingetragen, die Dateien kommen nach /downloads/ — mehr ist nicht nötig."
+  "hinweis": "Diese Datei steuert die gesamte Website. Ein neues Werk wird hier eingetragen; die Dateien liegen als Releases bei GitHub, ihre Adressen stehen hier."
  },
  "lizenzen": {
   "by-nc-nd": {
@@ -111,7 +111,7 @@
       "hinweis": "102 Werkzeuge in Kürze"
      },
      {
-      "titel": "Das Schutz-Kompendium",
+      "titel": "Das Schutz-Kompendium des Architekten",
       "hinweis": ""
      },
      {
@@ -157,7 +157,7 @@
      },
      {
       "teil": "VIII",
-      "titel": "Das Schutz-Kompendium"
+      "titel": "Das Schutz-Kompendium des Architekten"
      },
      {
       "teil": null,
@@ -204,7 +204,8 @@
        "label": "ODT",
        "zusatz": "zum Bearbeiten"
       }
-     ]
+     ],
+     "seiten": 924
     },
     {
      "titel": "Buch 2 — Die Werkstatt",
@@ -230,7 +231,8 @@
        "label": "ODT",
        "zusatz": "zum Bearbeiten"
       }
-     ]
+     ],
+     "seiten": 1336
     },
     {
      "titel": "Gesamtausgabe — Buch 1 und Buch 2",
@@ -256,10 +258,15 @@
        "label": "ODT",
        "zusatz": "zum Bearbeiten"
       }
-     ]
+     ],
+     "seiten": 2145
     }
    ],
-   "downloadhinweis": "Zwei Bücher, dazu die Gesamtausgabe. PDF ist die empfohlene Fassung, EPUB noch eine Testversion, ODT ist zum Bearbeiten in LibreOffice oder Word gedacht."
+   "downloadhinweis": "Zwei Bücher, dazu die Gesamtausgabe. PDF ist die empfohlene Fassung, EPUB noch eine Testversion, ODT ist zum Bearbeiten in LibreOffice oder Word gedacht.",
+   "belege": {
+    "anmerkungen": 861,
+    "dois": 592
+   }
   },
   {
    "id": "nc",
@@ -449,7 +456,7 @@
    "kennung": "AU",
    "titel": "Autopsien der Schatten",
    "rolle": "Forensik",
-   "claim": "Jeder Mythos einzeln auf dem Tisch, nach immer demselben Protokoll. Zehn sind fertig, 105 sind geplant.",
+   "claim": "Jeder Mythos einzeln auf dem Tisch, nach immer demselben Protokoll. Zehn sind geschrieben, 105 sind geplant.",
    "terrasse": "sub-unterste",
    "z": -60,
    "hirn": "Sonderzugang unter dem Basisdatum",
@@ -617,7 +624,7 @@
     "EPUB",
     "ODT"
    ],
-   "downloadhinweis": "Jede Autopsie gibt es als eigenes Buch, dazu je Sektion einen Sammelband mit allen Fällen. PDF ist die empfohlene Fassung, EPUB noch eine Testversion, ODT ist zum Bearbeiten in LibreOffice oder Word gedacht.",
+   "downloadhinweis": "Jede Autopsie erscheint als eigenes Buch, dazu je Sektion ein Sammelband mit allen Fällen. Die Dateien folgen. PDF ist die empfohlene Fassung, EPUB noch eine Testversion, ODT ist zum Bearbeiten in LibreOffice oder Word gedacht.",
    "sammelbaende": [
     {
      "sektion": "A",

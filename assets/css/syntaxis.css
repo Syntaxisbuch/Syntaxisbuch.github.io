@@ -1153,3 +1153,12 @@ html.ruhige-bewegung .js-reveal .auf { opacity: 1 !important; transform: none !i
 .zugang-leiste .zl-status { font-family: var(--data); font-size: .66rem; color: var(--fog); padding: 0 .4rem; }
 .vorlese-aktuell { background: var(--akzent-weich); outline: 2px solid var(--akzent); outline-offset: 3px; border-radius: 2px; }
 @media (max-width: 520px) { .zugang-leiste .zl-status { display: none; } .zugang-fenster .zg-kasten { margin: 0; max-height: 100vh; min-height: 100vh; } }
+
+/* Schaubilder am Handy: auf Wunsch größer, dann seitlich zu schieben */
+.zoomknopf { display: none; }
+@media (max-width: 700px) {
+  .zoomknopf { display: inline-block; min-height: 2.75rem; margin-top: .6rem; padding: .45rem .8rem; font-family: var(--data); font-size: .68rem;
+    letter-spacing: .06em; text-transform: uppercase; color: var(--fog); background: none; border: 1px solid var(--line-hard); cursor: pointer; }
+  .zoombar.gross { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .zoombar.gross > svg { width: 640px; max-width: none; }
+}

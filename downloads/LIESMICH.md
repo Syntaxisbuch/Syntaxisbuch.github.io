@@ -1,7 +1,7 @@
 # Downloads — erwartete Dateien
 
 Diese Datei erzeugt `_build/build.py` bei jedem Lauf aus `data/werke.json` — nicht von Hand bearbeiten.
-✅ = Datei liegt im Ordner, ⬜ = fehlt noch. Dateinamen bleiben für immer gleich; eine neue Fassung ersetzt die alte unter demselben Namen.
+✅ = Datei ist veröffentlicht (als Release bei GitHub, die Adresse steht in `data/werke.json`), ⬜ = fehlt noch. Dateinamen bleiben gleich; jede Fassung liegt als eigenes Release.
 
 ## Landkarte der Realität
 

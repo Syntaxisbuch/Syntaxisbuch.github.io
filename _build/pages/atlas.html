@@ -22,9 +22,10 @@
       <h2>Die Stadt im Aufriss</h2>
       <span class="hoehe">alle Ebenen in ihrer echten Höhe — eine Terrasse anklicken, um darunter ihren Grundriss zu sehen</span>
     </div>
-    <div class="atlas-aufriss">
+    <div class="atlas-aufriss zoombar" id="aufrissRahmen">
       {{STADT_AUFRISS}}
     </div>
+    <button type="button" class="zoomknopf" aria-controls="aufrissRahmen" aria-pressed="false">Größer zeigen</button>
   </div>
 </section>
 
@@ -38,7 +39,7 @@
     <div class="filterreihe" id="terrassenFilter" role="group" aria-label="Terrasse wählen"></div>
 
     <div class="atlas-buehne">
-      <div class="atlas-karte">
+      <div class="atlas-karte zoombar" id="karteRahmen" style="min-width:0">
         <svg id="atlasKarte" viewBox="0 0 700 500" role="application" aria-label="Grundriss der gewählten Terrasse"></svg>
       </div>
       <aside class="atlas-info" id="atlasInfo" aria-live="polite">
@@ -46,6 +47,7 @@
       </aside>
     </div>
 
+    <button type="button" class="zoomknopf" aria-controls="karteRahmen" aria-pressed="false">Größer zeigen</button>
     <p class="kennung" style="margin-top:1rem">X und Y in Kilometern, jeweils relativ zum lokalen Nullpunkt der Terrasse · Z in Metern über dem Stadt-Basisdatum · Quelle: Koordinatensystem, konsolidierte Fassung {{STADT_VERSION}}</p>
   </div>
 </section>

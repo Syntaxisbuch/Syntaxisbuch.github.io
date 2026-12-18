@@ -5,13 +5,25 @@
     <h1 style="margin-top:.5rem">Landkarte<br>der Realität</h1>
     <p class="unter">Das Hauptwerk. Wenn die Chroniken das Lagerfeuer sind, an dem gestaunt wird, ist die Landkarte das Steingebäude, das vor der Kälte schützt: zwei Bücher über das Handwerk selbst — die Architektur des Denkens und der Welt.</p>
     <div class="knopfreihe">
-      <a class="knopf voll" href="downloads.html">Herunterladen</a>
+      <a class="knopf voll" href="#ausgaben">Herunterladen</a>
       <a class="knopf still" href="werkzeuge.html">Werkzeuge ausprobieren</a>
     </div>
   </div>
 </section>
 
-<section class="stratum" style="padding-top:1rem">
+<section class="stratum" id="ausgaben" data-sprung="Herunterladen" style="padding-top:1rem">
+  <div class="wrap">
+    <div class="stratum-kopf">
+      <h2>Die drei Ausgaben</h2>
+      <span class="hoehe">{{LR_STAND}}</span>
+    </div>
+    <p class="gross schmal">Fang mit Buch 1 an: Es ist zum Durchlesen gebaut. Buch 2 ist das Nachschlagewerk dazu, die Gesamtausgabe enthält beide in einer Datei.</p>
+    {{LR_AUSGABEN}}
+    <p class="leise schmal" style="margin-top:1.25rem">Dies ist eine Lesefassung: Noch kein Dritter hat sie gegengelesen, Fehler und unklare Erklärungen sind möglich. Rückmeldungen sind willkommen, an <a href="mailto:Syntaxis_Buch@pm.me?subject=Landkarte%20der%20Realit%C3%A4t">Syntaxis_Buch@pm.me</a>. Spätere Fassungen tragen eine neue Nummer und ein neues Datum; was sich ändert, steht unter <a href="#korrekturen">Korrekturen</a>.</p>
+  </div>
+</section>
+
+<section class="stratum">
   <div class="wrap">
     <div style="display:grid;gap:2.5rem" class="lr-oben">
       <div>
@@ -38,7 +50,8 @@
         <dl class="def">
           <dt>Signatur</dt><dd>LR-[BAND]-[KAPITEL] · Werkstatt: LR-W-[TEIL]-…</dd>
           <dt>Form</dt><dd>Sachbuch mit Übungsteil und Nachschlagewerk</dd>
-          <dt>Umfang</dt><dd>zwei Bücher, 924 und 1.336 Seiten (PDF)</dd>
+          <dt>Umfang</dt><dd>zwei Bücher, {{LR_SEITEN_B1}} und {{LR_SEITEN_B2}} Seiten (PDF)</dd>
+          <dt>Stand</dt><dd>{{LR_STAND}}</dd>
           <dt>Lizenz</dt><dd>CC BY-NC 4.0 — Bearbeitung erlaubt</dd>
         </dl>
       </div>
@@ -100,7 +113,19 @@
   </div>
 </section>
 
+<section class="stratum" id="korrekturen" data-sprung="Korrekturen">
+  <div class="wrap schmal">
+    <h2>Korrekturen</h2>
+    <p>Wer einen Fehler findet, schreibt an <a href="mailto:Syntaxis_Buch@pm.me?subject=Landkarte%20der%20Realit%C3%A4t%20%E2%80%94%20Korrektur">Syntaxis_Buch@pm.me</a>. Jede bestätigte Korrektur steht hier, mit Fassung und Datum, und geht in die nächste Fassung ein. Wer möchte, wird genannt.</p>
+    {{KORREKTUREN}}
+  </div>
+</section>
+
+{{LR_JSONLD}}
+
 <style>
+.korrekturen{list-style:none;margin:1rem 0 0;padding:0}
+.korrekturen li{padding:.7rem 0;border-top:1px solid var(--line)}
 @media (min-width:900px){.lr-oben{grid-template-columns:1.3fr .85fr;gap:3.5rem}}
 .doppelcover{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .doppelcover .seriencover{margin-bottom:0}

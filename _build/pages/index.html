@@ -3,14 +3,15 @@
     <div>
       <p class="devise">Fakten sezieren. Muster erkennen. Klarheit gewinnen.</p>
       <h1>Nicht Überlegenheit.<br>Immunität.</h1>
-      <p class="unter">Vier Buchreihen darüber, wie man Behauptungen prüft, bevor man sie glaubt. Alle kostenlos als PDF und EPUB, unter Creative Commons.</p>
+      <p class="unter">Vier Buchreihen darüber, wie man Behauptungen prüft, bevor man sie glaubt. Alle kostenlos, unter Creative Commons. {{ERSCHIENEN_SATZ}}</p>
       <div class="knopfreihe">
         <a class="knopf voll" href="downloads.html">Zu den Downloads</a>
         <a class="knopf still" href="#einstieg">Wo soll ich anfangen?</a>
       </div>
     </div>
 
-    <figure style="margin:0">
+    <figure style="margin:0;min-width:0">
+      <div class="zoombar" id="schnittRahmen">
       <svg class="schnitt" viewBox="0 0 620 496" role="group" aria-labelledby="schnittTitel schnittDesc">
         <title id="schnittTitel">Höhenschnitt durch Neocortex City</title>
         <desc id="schnittDesc">Sechs Terrassen von 500 Metern Höhe bis auf minus 60 Meter, dazu Turmspitze, Thalamus-Station und Sonderzugang, durchzogen vom Tower of Reason. Jeder Bereich führt zu einem Teil dieser Website.</desc>
@@ -54,6 +55,8 @@
         <text x="103" y="50.0" text-anchor="middle" style="font-size:7.5px">TOWER OF REASON</text>
         <text x="103" y="473.6" text-anchor="middle" style="font-size:7.5px">90 ETAGEN · X 0 / Y 0</text>
       </svg>
+      </div>
+      <button type="button" class="zoomknopf" aria-controls="schnittRahmen" aria-pressed="false">Größer zeigen</button>
       <figcaption class="kennung" style="margin-top:.75rem;display:block">Höhenschnitt · Quelle: Koordinatensystem {{STADT_VERSION}} · jede Terrasse ist ein Bereich dieser Seite</figcaption>
     </figure>
   </div>
@@ -71,14 +74,14 @@
         <div class="zeile"><span class="marke">LR · HAUPTWERK</span><span class="kennung">500 m</span></div>
         <h3>Landkarte der Realität</h3>
         <p>Das Handwerk selbst: wie man eine Behauptung prüft. Buch 1 zum Durchlesen, Buch 2 zum Nachschlagen.</p>
-        <span class="meta">Sachbuch · zwei Bücher · bearbeitbar unter CC BY-NC</span>
+        <span class="meta">Sachbuch · zwei Bücher · {{LR_FASSUNG_META}}bearbeitbar unter CC BY-NC</span>
       </a>
 
       <a class="pforte" data-reihe="nc" href="chroniken.html">
         <span class="pforte-streifen" style="background-image:url(assets/img/auszug/pforte-nc.webp)" aria-hidden="true"></span>
         <div class="zeile"><span class="marke">NC · BELLETRISTIK</span><span class="kennung">80 m</span></div>
         <h3>Chroniken von Neocortex City</h3>
-        <p>Noir-Krimis in einer Stadt wie ein Gehirn. Jede Randnotiz führt zu einem echten Beleg.</p>
+        <p>Noir-Krimis in einer Stadt wie ein Gehirn. Jede Randnotiz sagt, was belegt, was rekonstruiert und was erfunden ist.</p>
         <span class="meta">Roman · fünf Bände · CC BY-NC-ND</span>
       </a>
 
@@ -86,7 +89,7 @@
         <span class="pforte-streifen" style="background-image:url(assets/img/auszug/pforte-au.webp)" aria-hidden="true"></span>
         <div class="zeile"><span class="marke">AU · FORENSIK</span><span class="kennung">−60 m</span></div>
         <h3>Autopsien der Schatten</h3>
-        <p>Ein Mythos pro Akte, nach festem Protokoll, in seiner stärksten Fassung. {{N_AUTOPSIEN}} fertig, dazu ein Sammelband.</p>
+        <p>Ein Mythos pro Akte, nach festem Protokoll, in seiner stärksten Fassung. {{AU_STAND_SATZ}}</p>
         <span class="meta">Fallakten · zehn Sektionen · bearbeitbar unter CC BY-NC</span>
       </a>
 
@@ -156,7 +159,7 @@
     <div style="display:grid;gap:2.5rem" class="schluss-raster">
       <div>
         <h2>Kostenlos heißt kostenlos</h2>
-        <p class="gross">Kopieren, weitergeben, ausdrucken, im Unterricht verteilen: alles erlaubt. Nur Geld verdienen darf damit niemand.</p>
+        <p class="gross">Kopieren, weitergeben, ausdrucken, im Unterricht verteilen: alles erlaubt. Nur Geld verdienen darfst du damit nicht.</p>
         <p>Landkarte und Autopsien darfst du außerdem bearbeiten. Die Chroniken bleiben als Erzählung unverändert.</p>
         <div class="knopfreihe">
           <a class="knopf still" href="lizenz.html">Lizenz im Detail</a>
@@ -252,7 +255,7 @@
       wahl: [
         { t: "Ja, ich weiß, worum es geht", u: "Klimawandel, Chemtrails, Mondlandung, Astrologie …", e: {
             titel: "Autopsien der Schatten",
-            text: `${N.autopsien} Fallakten, jede nach demselben Protokoll seziert. Such dir den Fall und lies ihn allein — die Akten bauen nicht aufeinander auf. Jede gibt es einzeln als PDF, EPUB und ODT.`,
+            text: `${N.autopsien} Fallakten, jede nach demselben Protokoll seziert. Such dir den Fall und lies ihn allein — die Akten bauen nicht aufeinander auf. {{AU_DATEIEN_SATZ}}`,
             href: "autopsien.html" } },
         { t: "Nein, es fiel nur ein Satz", u: "Jemand hat etwas gesagt und mir fiel nichts ein", e: {
             titel: "Gegenfragen-Kartei",
@@ -293,7 +296,12 @@
       text: "Ein moderierter Server für Fragen zu den Werken, für Sätze, die dir begegnet sind, und für Themenwünsche. Vorher steht dort, was du wissen musst — und alles geht auch per E-Mail.",
       href: "gemeinschaft.html" } });
 
-  /* Stand eines Bandes: Daten aus werke.json, Dateien per HEAD-Abfrage */
+  /* Bände ohne jeden Dateieintrag schlägt der Assistent nicht vor; sie kommen von selbst zurück, sobald werke.json Dateien nennt. */
+  const ohneDateien = {{NC_OHNE_DATEIEN_JS}};
+  baum.lesen.wahl = baum.lesen.wahl.filter(o => !ohneDateien.includes(o.e.band));
+
+  /* Stand eines Bandes: Daten aus werke.json. Release-Downloads auf fremder Adresse gelten als vorhanden (wie in build.py und core.js):
+     Der Browser lässt die Abfrage dorthin nicht zu. Nur Dateien auf dieser Website werden per HEAD abgefragt. */
   let werke = null;
   const ladeWerke = () => werke || (werke = fetch("data/werke.json").then(r => r.json()).catch(() => null));
   async function bandStand(nr) {
@@ -304,6 +312,7 @@
     if (!b) { el.remove(); return; }
     let da = false;
     for (const d of b.dateien || []) {
+      if (new URL(d.datei, location.href).origin !== location.origin) { da = true; break; }
       try { if ((await fetch(d.datei, { method: "HEAD", cache: "no-store" })).ok) { da = true; break; } } catch (e) { /* offline */ }
     }
     const st = b.status && b.status !== "verfügbar" ? b.status : "";

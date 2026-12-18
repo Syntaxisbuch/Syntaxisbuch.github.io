@@ -23,6 +23,7 @@ FOLGEN = json.loads((WURZEL / "data" / "frequenz404.json").read_text(encoding="u
 GEGENFRAGEN = json.loads((WURZEL / "data" / "gegenfragen.json").read_text(encoding="utf-8"))
 WERKZEUGE = json.loads((WURZEL / "data" / "werkzeuge.json").read_text(encoding="utf-8"))
 GEMEINSCHAFT = json.loads((WURZEL / "data" / "gemeinschaft.json").read_text(encoding="utf-8"))
+KORREKTUREN = json.loads((WURZEL / "data" / "korrekturen.json").read_text(encoding="utf-8"))
 GEMEINSCHAFT_LIVE = bool(GEMEINSCHAFT.get("live"))
 # Seiten, die (noch) nicht in Navigation, Sitemap und Suche auftauchen dürfen
 NICHT_INDEXIEREN = set() if GEMEINSCHAFT_LIVE else {"gemeinschaft"}
@@ -90,6 +91,65 @@ def status_von(b):
     if b.get("status"):
         return b["status"]
     return "verfügbar" if any(datei_da(x) for x in (b.get("dateien") or [])) else "Datei folgt"
+
+
+def ausgabe_da(a):
+    """Liegt von dieser Ausgabe wenigstens eine Datei wirklich vor?"""
+    return any(datei_da(d) for d in (a.get("dateien") or []))
+
+
+def aufzaehlung(teile):
+    return teile[0] if len(teile) == 1 else ", ".join(teile[:-1]) + " und " + teile[-1]
+
+
+def au_mit_datei():
+    """Wie viele Autopsien liegen als Datei vor?"""
+    r = reihe("au")
+    return sum(1 for f in r["faelle"] if any(datei_da(d) for d in au_dateien(r, f)))
+
+
+def nc_erschienen():
+    """Bandnummern der Chroniken, von denen eine Datei vorliegt."""
+    return [b["nr"] for b in reihe("nc")["baende"] if ausgabe_da(b)]
+
+
+def nc_stand_kurz():
+    nc, alle = nc_erschienen(), len(reihe("nc")["baende"])
+    if not nc:
+        return "die Bände folgen"
+    return "alle erschienen" if len(nc) == alle else f"Band {aufzaehlung(nc)} erschienen, die übrigen folgen"
+
+
+def erschienen_satz():
+    """Startseite: nennt nur, wovon wirklich eine Datei vorliegt."""
+    teile = []
+    if any(ausgabe_da(a) for a in reihe("lr").get("ausgaben", [])):
+        teile.append('die <a href="landkarte.html#ausgaben">Landkarte der Realität</a>')
+    nc = nc_erschienen()
+    if nc:
+        teile.append(f'<a href="chroniken.html">Band {aufzaehlung(nc)} der Chroniken</a>')
+    n = au_mit_datei()
+    if n:
+        teile.append("eine Autopsie" if n == 1 else f"{n} Autopsien")
+    if not teile:
+        return "Die ersten Dateien folgen."
+    return ("Erschienen ist bisher " if len(teile) == 1 else "Erschienen sind bisher ") + aufzaehlung(teile) + "."
+
+
+def au_saetze():
+    """Drei Sätze über die Autopsien, je nachdem, wie viele als Datei vorliegen."""
+    n, alle = au_mit_datei(), len(reihe("au")["faelle"])
+    if n == alle:
+        return {"stand": f"{alle} fertig, dazu ein Sammelband.",
+                "dateien": "Jede gibt es einzeln als PDF, EPUB und ODT.",
+                "odt": "Dafür gibt es jede Akte auch als ODT."}
+    if n:
+        return {"stand": f"{alle} Akten sind geschrieben, {n} davon liegen als Datei vor.",
+                "dateien": "Die ersten gibt es schon als Datei, die übrigen folgen.",
+                "odt": "Dafür wird es jede Akte auch als ODT geben."}
+    return {"stand": f"{alle} Akten sind geschrieben, die Dateien folgen.",
+            "dateien": "Die Dateien zum Herunterladen folgen.",
+            "odt": "Dafür wird es jede Akte auch als ODT geben."}
 
 
 def dateiliste(dateien, prefix=""):
@@ -243,6 +303,8 @@ def rendere_faelle():
             bild = (f'<a class="fk-cover" href="{f["cover"]}" target="_blank" rel="noopener" aria-label="Cover vergrößern: {f["titel"]}">'
                     f'<img src="{f.get("cover_klein", f["cover"])}" alt="" loading="lazy" decoding="async">'
                     f'<span class="ki-hinweis">KI-generiert</span></a>')
+        dateien = au_dateien(r, f)
+        aufklapp = "Worum es geht und herunterladen" if any(datei_da(d) for d in dateien) else "Worum es geht"
         karten.append(f'''<article class="fallkarte" id="au-{f["nr"]}" data-l="{f["level"]}">
         {bild}
         <div class="fk-text">
@@ -251,10 +313,10 @@ def rendere_faelle():
           <h3>{f["titel"]}</h3>
           <p class="unter">{f["unter"]}</p>
           <details class="mehr">
-            <summary>Worum es geht und herunterladen</summary>
+            <summary>{aufklapp}</summary>
             <p class="kern">{f["kern"]}</p>
             <dl class="fk-daten"><dt>Ursprung</dt><dd>{f["ursprung"]}</dd><dt>Ton der Akte</dt><dd>{f["ton"]}</dd><dt>Gefährdung</dt><dd>Stufe {f["level"]}: {stufe["text"]}</dd></dl>
-            {dateiliste(au_dateien(r, f), f["titel"])}
+            {dateiliste(dateien, f["titel"])}
           </details>
         </div>
       </article>''')
@@ -267,13 +329,16 @@ def rendere_au_sammelband():
     bloecke = []
     for s in r.get("sammelbaende", []):
         cover = f'<img src="{s["cover"]}" alt="" loading="lazy" decoding="async">' if s.get("cover") else ""
+        dateien = au_dateien(r, s)
+        satz = ("Wer die ganze Sektion lesen will, lädt nur eine Datei." if any(datei_da(d) for d in dateien)
+                else "Die Datei folgt.")
         bloecke.append(f'''<div class="sammelband">
         {cover}
         <div>
           <p class="kennung">Sektion {s["sektion"]} komplett</p>
           <h3>{s["titel"]}</h3>
-          <p>{s["unter"]}. Wer die ganze Sektion lesen will, lädt nur eine Datei.</p>
-          {dateiliste(au_dateien(r, s), s["titel"])}
+          <p>{s["unter"]}. {satz}</p>
+          {dateiliste(dateien, s["titel"])}
         </div>
       </div>''')
     return "".join(bloecke)
@@ -337,10 +402,14 @@ def rendere_downloads():
             zeilen.append(f'''<li class="dzeile{" sammel" if a.get("sammel") else ""}">
               {bild}
               <div class="dz-text"><h3>{a["titel"]}</h3><p>{a["unter"]}{stand}</p></div>
-              {dateiliste(a.get("dateien"), a["titel"])}
+              {dateiliste(a.get("dateien"), a["titel"]) if a.get("dateien") or r.get("status") != "planung"
+                else '<p class="dateihinweis">Noch keine Datei. Die Reihe ist in Planung.</p>'}
             </li>''')
-        n = sum(1 for a in ausgaben if a.get("dateien"))
-        anzahl = f"{n} Ausgabe" + ("" if n == 1 else "n") if n else "in Vorbereitung"
+        n = sum(1 for a in ausgaben if ausgabe_da(a))   # nur, wovon wirklich eine Datei vorliegt
+        if n:
+            anzahl = f"{n} Ausgabe" + ("" if n == 1 else "n")
+        else:
+            anzahl = "in Planung" if r.get("status") == "planung" else "Dateien folgen"
         reiter.append(f'<button type="button" role="tab" id="tab-{r["id"]}" aria-controls="dl-{r["id"]}" data-reihe="{r["id"]}">'
                       f'<span class="pkt"></span>{r["titel"]}<small>{anzahl}</small></button>')
         hinweis = f'<p class="leise dl-hinweis">{r["downloadhinweis"]}</p>' if r.get("downloadhinweis") else ""
@@ -350,7 +419,7 @@ def rendere_downloads():
                 <a class="lizenzmarke" href="lizenz.html">{liz["kurz"]}</a>
                 <a class="leise" href="{r["seite"]}">Zur Reihe</a></header>
               {hinweis}
-              <ul class="dliste">{"".join(zeilen) if zeilen else '<li class="dzeile"><p class="leise">Noch keine Dateien. Die Reihe ist in Vorbereitung.</p></li>'}</ul>
+              <ul class="dliste">{"".join(zeilen) if zeilen else '<li class="dzeile"><p class="leise">Noch keine Dateien. Die Reihe ist in Planung.</p></li>'}</ul>
             </section>''')
     return (f'<div class="dl-reiter" role="tablist" aria-label="Reihen">{"".join(reiter)}</div>'
             f'<div class="dl-bloecke">{"".join(bloecke)}</div>')
@@ -426,6 +495,85 @@ def rendere_discord_datenschutz():
             'Der Server ist ein zusätzliches Angebot: Alles, was dort möglich ist, geht auch per E-Mail.</p>')
 
 
+def tausender(n):
+    return f"{n:,}".replace(",", ".")
+
+
+def lr_stand():
+    """Gemeinsamer Stand der erschienenen Landkarte-Ausgaben, z. B. „Fassung 0.9 — Stand 18.12.2026“. Weichen sie ab: leer."""
+    staende = {a.get("stand") for a in reihe("lr").get("ausgaben", []) if ausgabe_da(a) and a.get("stand")}
+    return staende.pop() if len(staende) == 1 else ""
+
+
+def lr_fassung():
+    """Nur die Fassung, z. B. „Fassung 0.9“ (leer, solange nichts erschienen ist oder die Ausgaben abweichen)."""
+    m = re.match(r"Fassung\s+[\d.]+", lr_stand())
+    return m.group(0) if m else ""
+
+
+def lr_seiten(i):
+    ausgaben = reihe("lr").get("ausgaben", [])
+    return tausender(ausgaben[i]["seiten"]) if i < len(ausgaben) and ausgaben[i].get("seiten") else "?"
+
+
+def rendere_lr_ausgaben():
+    """Landkarte-Seite: die Ausgaben mit Fassung, Seitenzahl und Knöpfen, aus denselben Daten wie die Download-Seite."""
+    zeilen = []
+    for a in reihe("lr").get("ausgaben", []):
+        cover = a.get("cover")
+        bild = (f'<img class="dz-cover" src="{cover}" alt="" loading="lazy" decoding="async">' if cover
+                else '<span class="dz-cover leer" aria-hidden="true"></span>')
+        angaben = " · ".join(x for x in [a.get("stand"), f'{tausender(a["seiten"])} Seiten (PDF)' if a.get("seiten") else ""] if x)
+        zusatz = f' <span class="kennung">{angaben}</span>' if angaben else ""
+        zeilen.append(f'''<li class="dzeile">
+          {bild}
+          <div class="dz-text"><h3>{a["titel"]}</h3><p>{a["unter"]}{zusatz}</p></div>
+          {dateiliste(a.get("dateien"), a["titel"])}
+        </li>''')
+    return f'<ul class="dliste">{"".join(zeilen)}</ul>'
+
+
+def rendere_korrekturen():
+    """Bestätigte Korrekturen aus data/korrekturen.json, neueste zuerst; leer mit einem Satz."""
+    eintraege = sorted(KORREKTUREN.get("eintraege", []), key=lambda e: e["datum"], reverse=True)
+    if not eintraege:
+        fassung = lr_fassung()
+        return f'<p class="leise">{"Zu " + fassung if fassung else "Bisher"} ist {"bisher " if fassung else ""}keine Korrektur eingetragen.</p>'
+    zeilen = []
+    for e in eintraege:
+        j, m, t = e["datum"].split("-")
+        dank = f' <span class="leise">Hinweis von {e["dank"]}.</span>' if e.get("dank") else ""
+        zeilen.append(f'<li><span class="kennung">{t}.{m}.{j} · {e["werk"]}, Fassung {e["fassung"]} · {e["stelle"]}</span><br>{e["text"]}{dank}</li>')
+    return f'<ul class="korrekturen">{"".join(zeilen)}</ul>'
+
+
+def rendere_lr_jsonld():
+    """Buch-Angaben für Suchmaschinen: nur erschienene Ausgaben, alles aus werke.json."""
+    r = reihe("lr")
+    buecher = []
+    for a in r.get("ausgaben", []):
+        if not ausgabe_da(a):
+            continue
+        stand = a.get("stand") or ""
+        buch = {"@type": "Book", "name": f'Landkarte der Realität: {a["titel"]}',
+                "author": {"@type": "Person", "name": WERKE["meta"]["autor"]},
+                "inLanguage": "de", "isAccessibleForFree": True, "bookFormat": "https://schema.org/EBook",
+                "license": WERKE["lizenzen"][r["lizenz"]]["url"], "url": SITE_URL + "/landkarte.html#ausgaben"}
+        fassung = re.search(r"Fassung\s+([\d.]+)", stand)
+        datum = re.search(r"Stand\s+(\d{2})\.(\d{2})\.(\d{4})", stand)
+        if fassung:
+            buch["version"] = fassung.group(1)
+        if datum:
+            buch["dateModified"] = f"{datum.group(3)}-{datum.group(2)}-{datum.group(1)}"
+        if a.get("seiten"):
+            buch["numberOfPages"] = a["seiten"]
+        buecher.append(buch)
+    if not buecher:
+        return ""
+    return ('<script type="application/ld+json">'
+            + json.dumps({"@context": "https://schema.org", "@graph": buecher}, ensure_ascii=False) + "</script>")
+
+
 def stadt_version():
     m = re.search(r"\bv\d+\b", STADT.get("quelle", ""))
     return m.group(0) if m else "?"
@@ -454,6 +602,12 @@ def zahlen_platzhalter():
         "{{N_WERKZEUGE}}": lambda: str(len(WERKZEUGE["ruestzeug"])),
         "{{FASSUNG_NC1}}": lambda: fassung_nc1(),
         "{{N_AUTOPSIEN}}": lambda: str(len(reihe("au")["faelle"])),
+        "{{AU_STAND_SATZ}}": lambda: au_saetze()["stand"],
+        "{{AU_DATEIEN_SATZ}}": lambda: au_saetze()["dateien"],
+        "{{AU_ODT_SATZ}}": lambda: au_saetze()["odt"],
+        "{{ERSCHIENEN_SATZ}}": erschienen_satz,
+        # Chroniken-Bände ohne jeden Dateieintrag: Der Assistent der Startseite schlägt sie nicht vor.
+        "{{NC_OHNE_DATEIEN_JS}}": lambda: json.dumps([b["nr"] for b in reihe("nc")["baende"] if not b.get("dateien")]),
     }
 
 def rendere_download_umleitungen():
@@ -525,6 +679,18 @@ BAUSTEINE = {
 }
 BAUSTEINE.update(zahlen_platzhalter())
 BAUSTEINE.update({
+    "{{LR_AUSGABEN}}": rendere_lr_ausgaben,
+    "{{LR_STAND}}": lr_stand,
+    "{{LR_FASSUNG}}": lr_fassung,
+    "{{LR_FASSUNG_META}}": lambda: (lr_fassung() + " · ") if lr_fassung() else "",
+    "{{LR_SEITEN_B1}}": lambda: lr_seiten(0),
+    "{{LR_SEITEN_B2}}": lambda: lr_seiten(1),
+    "{{LR_ANMERKUNGEN}}": lambda: tausender(reihe("lr")["belege"]["anmerkungen"]),
+    "{{LR_DOIS}}": lambda: tausender(reihe("lr")["belege"]["dois"]),
+    "{{KORREKTUREN}}": rendere_korrekturen,
+    "{{LR_JSONLD}}": rendere_lr_jsonld,
+})
+BAUSTEINE.update({
     "{{GEMEINSCHAFT_TOR}}": rendere_gemeinschaft_tor,
     "{{GEMEINSCHAFT_REGELN}}": rendere_gemeinschaft_regeln,
     "{{GEMEINSCHAFT_KANAELE}}": rendere_gemeinschaft_kanaele,
@@ -539,13 +705,13 @@ SEITEN = {
     "landkarte":   ("Landkarte der Realität — Syntaxis",
                     "Das Hauptwerk in zwei Büchern: Buch 1, Die Reise, in acht Bänden vom Rüstzeug des Denkens bis zur Anatomie der Chimäre, dazu Buch 2, Die Werkstatt, als Nachschlagewerk.", "lr", ""),
     "chroniken":   ("Chroniken von Neocortex City — Syntaxis",
-                    "Fünf Kriminalromane (drei erschienen, zwei in Arbeit) in einer Stadt, die gebaut ist wie ein menschliches Gehirn. Noir mit belegtem Anhang.", "nc", ""),
+                    f"Fünf Kriminalromane ({nc_stand_kurz()}) in einer Stadt, die gebaut ist wie ein menschliches Gehirn. Noir mit belegtem Anhang.", "nc", ""),
     "autopsien":   ("Autopsien der Schatten — Syntaxis",
-                    "Mythen, seziert nach einem festen Protokoll. Zehn Fallakten sind fertig, 105 in zehn Sektionen sind geplant.", "au", ""),
+                    "Mythen, seziert nach einem festen Protokoll. Zehn Fallakten sind geschrieben, 105 in zehn Sektionen sind geplant.", "au", ""),
     "licht":       ("Licht der Realität — Syntaxis",
                     "Ein Mythos als Türöffner, dahinter die Wissenschaft, die ihn auflöst — ein Band je Fachgebiet. In Planung.", "ld", ""),
     "atlas":       ("Kartographischer Atlas von Neocortex City — Syntaxis",
-                    "Die Stadt als begehbares Gehirn: 27 Sektoren mit echten Koordinaten, Höhenschnitt, Wegzeiten und neuroanatomischer Entsprechung.", "",
+                    f"Die Stadt als begehbares Gehirn: {len(STADT['sektoren'])} Sektoren mit echten Koordinaten, Höhenschnitt, Wegzeiten und neuroanatomischer Entsprechung.", "",
                     '<script src="assets/js/atlas.js"></script>'),
     "werkzeuge":   ("Das Rüstzeug — Syntaxis",
                     "Red-Flag-Prüfung, Autopsie-Protokoll und ein Kartenkasten mit den Werkzeugen aus der Landkarte der Realität.", "lr",
@@ -554,9 +720,9 @@ SEITEN = {
                     "115 verbreitete Behauptungen, die Falle dahinter und je eine Gegenfrage, die weiterführt statt zu belehren.", "au",
                     '<script src="assets/js/gegenfragen.js"></script>'),
     "downloads":   ("Downloads — Syntaxis",
-                    "Alle Syntaxis-Werke als PDF und EPUB, kostenlos und unter Creative-Commons-Lizenz.", "", ""),
+                    "Die erschienenen Syntaxis-Werke als PDF und EPUB, die bearbeitbaren auch als ODT. Kostenlos und unter Creative-Commons-Lizenz.", "", ""),
     "lizenz":      ("Lizenz und Nutzung — Syntaxis",
-                    "Was mit den Syntaxis-Werken erlaubt ist: CC BY-NC-ND 4.0 für die Chroniken, CC BY-NC 4.0 für Landkarte und Autopsien.", "", ""),
+                    "Was mit den Syntaxis-Werken erlaubt ist: CC BY-NC-ND 4.0 für die Chroniken, CC BY-NC 4.0 für Landkarte, Autopsien und Licht der Realität.", "", ""),
     "impressum":   ("Impressum und Haftungsausschluss — Syntaxis",
                     "Herausgeber, Kontakt, neurale Assistenz und Haftungsausschluss.", "", ""),
     "frequenz-404": ("Frequenz 404 — Der Piratensender aus Neocortex City",
@@ -690,7 +856,7 @@ def baue():
 
 def schreibe_sitemap():
     """sitemap.xml aus SEITEN — nie mehr von Hand nachpflegen, nie mehr veraltet."""
-    prio = {"index": "1.0", "downloads": "0.9", "atlas": "0.8",
+    prio = {"index": "1.0", "downloads": "0.9", "landkarte": "0.9", "atlas": "0.8",
             "werkzeuge": "0.8", "gegenfragen": "0.8", "glossar": "0.6"}
     zeilen = ['<?xml version="1.0" encoding="UTF-8"?>',
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -705,7 +871,7 @@ def schreibe_sitemap():
     print("  sitemap.xml")
 
 
-# Nicht für Suchmaschinen: die Trainings-App (Testfassung mit Entwürfen, nicht verlinkt, nur für Bekannte mit direktem Link; Sturm, 19.10.2026) und die alte
+# Nicht für Suchmaschinen: die Trainings-App (Testfassung mit Entwürfen, nicht verlinkt, nur für Bekannte mit direktem Link; Entscheidung vom 19.10.2026) und die alte
 # Adresse dojo-neu (Weiterleitung). Zusätzlich steht noindex im Quelltext der App (app/index.html) und der Weiterleitung. robots.txt entsteht bei JEDEM Bau
 # neu: Sperren gehören hierher, nicht von Hand in die Datei (sonst sind sie beim nächsten Bau weg).
 SUCHMASCHINEN_SPERREN = ["/dojo/", "/dojo-neu/"]
@@ -815,7 +981,8 @@ def schreibe_downloadliste():
     """downloads/LIESMICH.md: alle erwarteten Dateinamen mit Häkchen — direkt aus werke.json, nie veraltet."""
     zeilen = ["# Downloads — erwartete Dateien", "",
               "Diese Datei erzeugt `_build/build.py` bei jedem Lauf aus `data/werke.json` — nicht von Hand bearbeiten.",
-              "✅ = Datei liegt im Ordner, ⬜ = fehlt noch. Dateinamen bleiben für immer gleich; eine neue Fassung ersetzt die alte unter demselben Namen.", ""]
+              "✅ = Datei ist veröffentlicht (als Release bei GitHub, die Adresse steht in `data/werke.json`), ⬜ = fehlt noch. "
+              "Dateinamen bleiben gleich; jede Fassung liegt als eigenes Release.", ""]
     fehlt = gesamt = 0
     for r in WERKE["reihen"]:
         eintraege = [a for a in ausgaben_von(r) if a.get("dateien")]
@@ -828,7 +995,7 @@ def schreibe_downloadliste():
                 zeilen.append(f"| {a['titel']} | {d['format']} | `{d['datei'].split('/')[-1]}` | {'✅' if da else '⬜'} |")
         zeilen.append("")
     (WURZEL / "downloads" / "LIESMICH.md").write_text("\n".join(zeilen) + "\n", encoding="utf-8")
-    print(f"  downloads/LIESMICH.md — {gesamt - fehlt} von {gesamt} Dateien vorhanden, {fehlt} fehlen noch")
+    print(f"  downloads/LIESMICH.md — {gesamt - fehlt} von {gesamt} Dateien veröffentlicht, {fehlt} fehlen noch")
 
 
 def pruefe_verknuepfungen():
