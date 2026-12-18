@@ -7,9 +7,9 @@ Diese Datei erzeugt `_build/build.py` bei jedem Lauf aus `data/werke.json` — n
 
 | Ausgabe | Format | Dateiname | |
 |---|---|---|---|
-| Buch 1 — Die Reise | PDF | `landkarte-buch-1-die-reise.pdf` | ⬜ |
-| Buch 1 — Die Reise | EPUB | `landkarte-buch-1-die-reise.epub` | ⬜ |
-| Buch 1 — Die Reise | ODT | `landkarte-buch-1-die-reise.odt` | ⬜ |
+| Buch 1 — Die Reise | PDF | `landkarte-buch-1-die-reise.pdf` | ✅ |
+| Buch 1 — Die Reise | EPUB | `landkarte-buch-1-die-reise.epub` | ✅ |
+| Buch 1 — Die Reise | ODT | `landkarte-buch-1-die-reise.odt` | ✅ |
 | Buch 2 — Die Werkstatt | PDF | `landkarte-buch-2-die-werkstatt.pdf` | ⬜ |
 | Buch 2 — Die Werkstatt | EPUB | `landkarte-buch-2-die-werkstatt.epub` | ⬜ |
 | Buch 2 — Die Werkstatt | ODT | `landkarte-buch-2-die-werkstatt.odt` | ⬜ |

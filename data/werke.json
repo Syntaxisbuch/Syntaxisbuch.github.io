@@ -183,24 +183,24 @@
     {
      "titel": "Buch 1 — Die Reise",
      "unter": "Acht Bände, der Reihe nach zu lesen",
-     "stand": "Fassung 0.9 — in Vorbereitung",
+     "stand": "Fassung 0.9 — Stand 18.12.2026",
      "cover": "assets/img/landkarte/buch-1-die-reise.webp",
      "dateien": [
       {
        "format": "PDF",
-       "datei": "downloads/landkarte-buch-1-die-reise.pdf",
+       "datei": "https://github.com/Syntaxisbuch/Syntaxisbuch.github.io/releases/download/landkarte-buch-1-die-reise-v0.9/landkarte-buch-1-die-reise.pdf",
        "label": "PDF",
        "zusatz": "empfohlen"
       },
       {
        "format": "EPUB",
-       "datei": "downloads/landkarte-buch-1-die-reise.epub",
+       "datei": "https://github.com/Syntaxisbuch/Syntaxisbuch.github.io/releases/download/landkarte-buch-1-die-reise-v0.9/landkarte-buch-1-die-reise.epub",
        "label": "EPUB",
        "zusatz": "Testversion"
       },
       {
        "format": "ODT",
-       "datei": "downloads/landkarte-buch-1-die-reise.odt",
+       "datei": "https://github.com/Syntaxisbuch/Syntaxisbuch.github.io/releases/download/landkarte-buch-1-die-reise-v0.9/landkarte-buch-1-die-reise.odt",
        "label": "ODT",
        "zusatz": "zum Bearbeiten"
       }
