@@ -1,0 +1,1 @@
+import{n as e,t}from"./jsx-runtime-Bzw2jH9X.js";e();var n=t(),r=({status:e,className:t})=>e===`entwurf`?(0,n.jsx)(`span`,{"data-entwurf-marke":!0,className:`text-[0.6875rem] font-mono uppercase tracking-wider text-[#D98A2B] px-2 py-0.5 rounded border border-[#D98A2B]/50 whitespace-nowrap${t?` ${t}`:``}`,children:`Entwurf`}):null;export{r as t};
