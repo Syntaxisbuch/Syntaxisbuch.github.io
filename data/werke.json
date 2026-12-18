@@ -209,24 +209,24 @@
     {
      "titel": "Buch 2 — Die Werkstatt",
      "unter": "Nachschlagewerk mit Glossar, Modell-Bibliothek und taktischem Kompendium",
-     "stand": "Fassung 0.9 — in Vorbereitung",
+     "stand": "Fassung 0.9 — Stand 18.12.2026",
      "cover": "assets/img/landkarte/buch-2-die-werkstatt.webp",
      "dateien": [
       {
        "format": "PDF",
-       "datei": "downloads/landkarte-buch-2-die-werkstatt.pdf",
+       "datei": "https://github.com/Syntaxisbuch/Syntaxisbuch.github.io/releases/download/landkarte-buch-2-die-werkstatt-v0.9/landkarte-buch-2-die-werkstatt.pdf",
        "label": "PDF",
        "zusatz": "empfohlen"
       },
       {
        "format": "EPUB",
-       "datei": "downloads/landkarte-buch-2-die-werkstatt.epub",
+       "datei": "https://github.com/Syntaxisbuch/Syntaxisbuch.github.io/releases/download/landkarte-buch-2-die-werkstatt-v0.9/landkarte-buch-2-die-werkstatt.epub",
        "label": "EPUB",
        "zusatz": "Testversion"
       },
       {
        "format": "ODT",
-       "datei": "downloads/landkarte-buch-2-die-werkstatt.odt",
+       "datei": "https://github.com/Syntaxisbuch/Syntaxisbuch.github.io/releases/download/landkarte-buch-2-die-werkstatt-v0.9/landkarte-buch-2-die-werkstatt.odt",
        "label": "ODT",
        "zusatz": "zum Bearbeiten"
       }
