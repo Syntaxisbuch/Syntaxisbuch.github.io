@@ -48,11 +48,11 @@
    "z": 500,
    "hirn": "Präfrontaler Kortex",
    "lizenz": "by-nc",
-   "signatur": "LR-[BAND]-[SEKTION]",
+   "signatur": "LR-[BAND]-[KAPITEL]",
    "seite": "landkarte.html",
    "beschreibung": "Zwei Bücher. Buch 1, Die Reise, führt in acht Bänden vom Rüstzeug des Denkens bis zu den beiden Tiefenstudien über Glaubenskrieg und Chimäre. Buch 2, Die Werkstatt, ist ein Nachschlagewerk mit Glossar, Modell-Bibliothek und taktischem Kompendium — nicht der Reihe nach zu lesen, sondern zu betreten, wenn man etwas sucht.",
    "form": "Sachbuch mit Übungsteil",
-   "umfang": "zwei Bücher, rund 370.000 Wörter",
+   "umfang": "zwei Bücher, 924 und 1.336 Seiten (PDF)",
    "status": "verfügbar",
    "cover": "assets/img/landkarte/buch-1-die-reise.webp",
    "baende": [
@@ -108,7 +108,7 @@
      },
      {
       "titel": "Das Mini-Glossar",
-      "hinweis": "101 Werkzeuge in Kürze"
+      "hinweis": "102 Werkzeuge in Kürze"
      },
      {
       "titel": "Das Schutz-Kompendium",
@@ -132,7 +132,7 @@
      {
       "teil": "II",
       "titel": "Das große Glossar",
-      "hinweis": "172 Werkstücke in acht Clustern"
+      "hinweis": "177 Werkstücke in acht Clustern"
      },
      {
       "teil": "III",
