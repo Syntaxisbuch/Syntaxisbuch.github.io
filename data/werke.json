@@ -235,24 +235,24 @@
     {
      "titel": "Gesamtausgabe — Buch 1 und Buch 2",
      "unter": "Beide Bücher in einer Datei; das Mini-Glossar steht nur in Buch 1",
-     "stand": "Fassung 0.9 — in Vorbereitung",
+     "stand": "Fassung 0.9 — Stand 18.12.2026",
      "cover": "assets/img/landkarte/landkarte-alternativ.webp",
      "dateien": [
       {
        "format": "PDF",
-       "datei": "downloads/landkarte-gesamtausgabe.pdf",
+       "datei": "https://github.com/Syntaxisbuch/Syntaxisbuch.github.io/releases/download/landkarte-gesamtausgabe-v0.9/landkarte-gesamtausgabe.pdf",
        "label": "PDF",
        "zusatz": "empfohlen"
       },
       {
        "format": "EPUB",
-       "datei": "downloads/landkarte-gesamtausgabe.epub",
+       "datei": "https://github.com/Syntaxisbuch/Syntaxisbuch.github.io/releases/download/landkarte-gesamtausgabe-v0.9/landkarte-gesamtausgabe.epub",
        "label": "EPUB",
        "zusatz": "Testversion"
       },
       {
        "format": "ODT",
-       "datei": "downloads/landkarte-gesamtausgabe.odt",
+       "datei": "https://github.com/Syntaxisbuch/Syntaxisbuch.github.io/releases/download/landkarte-gesamtausgabe-v0.9/landkarte-gesamtausgabe.odt",
        "label": "ODT",
        "zusatz": "zum Bearbeiten"
       }

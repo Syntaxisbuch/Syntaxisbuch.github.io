@@ -13,9 +13,9 @@ Diese Datei erzeugt `_build/build.py` bei jedem Lauf aus `data/werke.json` — n
 | Buch 2 — Die Werkstatt | PDF | `landkarte-buch-2-die-werkstatt.pdf` | ✅ |
 | Buch 2 — Die Werkstatt | EPUB | `landkarte-buch-2-die-werkstatt.epub` | ✅ |
 | Buch 2 — Die Werkstatt | ODT | `landkarte-buch-2-die-werkstatt.odt` | ✅ |
-| Gesamtausgabe — Buch 1 und Buch 2 | PDF | `landkarte-gesamtausgabe.pdf` | ⬜ |
-| Gesamtausgabe — Buch 1 und Buch 2 | EPUB | `landkarte-gesamtausgabe.epub` | ⬜ |
-| Gesamtausgabe — Buch 1 und Buch 2 | ODT | `landkarte-gesamtausgabe.odt` | ⬜ |
+| Gesamtausgabe — Buch 1 und Buch 2 | PDF | `landkarte-gesamtausgabe.pdf` | ✅ |
+| Gesamtausgabe — Buch 1 und Buch 2 | EPUB | `landkarte-gesamtausgabe.epub` | ✅ |
+| Gesamtausgabe — Buch 1 und Buch 2 | ODT | `landkarte-gesamtausgabe.odt` | ✅ |
 
 ## Chroniken von Neocortex City
 
