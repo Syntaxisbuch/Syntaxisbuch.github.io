@@ -132,7 +132,7 @@
   "au": 2,
   "quelle": "DIE MONDLANDUNGS-LÜGE",
   "behauptung": "Wenn wir 1969 auf dem Mond waren — warum können wir heute nicht mehr dorthin?",
-  "falle": "Budgetfrage statt Physikfrage: Nach sechs Landungen zwischen 1969 und 1972 strich die Politik das Geld; an der Technik lag es nicht. Und im April 2026 flogen mit Artemis II wieder vier Menschen um den Mond, die nächste Landung steht noch aus.",
+  "falle": "Budgetfrage statt Physikfrage: Nach sechs Landungen zwischen 1969 und 1972 strich die Politik das Geld; an der Technik lag es nicht. Und im April 2026 flogen mit Artemis II wieder vier Menschen um den Mond; die nächste Landung plant die NASA für 2028.",
   "gegenfrage": "Die Concorde flog ihre Passagiere mit doppelter Schallgeschwindigkeit und wurde 2003 außer Dienst gestellt. Widerlegt das, dass Flugzeuge die Schallmauer je durchbrochen haben?"
  },
  {
@@ -148,8 +148,8 @@
   "au": 2,
   "quelle": "DIE MONDLANDUNGS-LÜGE",
   "behauptung": "Die Sowjets wussten doch auch, ob es echt war — und sie haben geschwiegen, also muss etwas faul sein!",
-  "falle": "Zeitliche Umkehrung: Die Sowjetunion schwieg nicht — ihr Staatsfernsehen und die Prawda meldeten die Landung 1969, auf dem Höhepunkt des Kalten Krieges, und Staatsoberhaupt Podgorny ließ den Astronauten gratulieren. Das britische Radioteleskop Jodrell Bank hatte den Funk von Apollo 11 und die sowjetische Sonde Luna 15 zugleich mitgehört.",
-  "gegenfrage": "Was hätte ein belegter NASA-Schwindel für die sowjetische Propagandamaschine bedeutet — und welchen Grund hätte Moskau gehabt, diese Waffe nicht einzusetzen, obwohl das Land genau in diesem Monat Luna 15 auf dem Mond abstürzen ließ und Jodrell Bank beide Missionen live verfolgte?"
+  "falle": "Falsche Voraussetzung: Die Sowjetunion schwieg nicht. Sie hörte den Funk der Apollo-Schiffe mit einer 32-Meter-Antenne auf der Krim mit, meldete die Landung im Fernsehen und in der Prawda, und Staatsoberhaupt Podgorny ließ den Astronauten gratulieren.",
+  "gegenfrage": "Was hätte ein belegter NASA-Schwindel für die sowjetische Propaganda bedeutet — und warum hätte Moskau ihn verschweigen sollen, obwohl es den Funk mithörte und zehn Jahre lang selbst auf die Spiegel von Apollo zielte?"
  },
  {
   "id": "AU-02-QR10",
@@ -164,8 +164,8 @@
   "au": 2,
   "quelle": "DIE MONDLANDUNGS-LÜGE",
   "behauptung": "Die Retroreflektoren könnten auch von unbemannten Sonden dort platziert worden sein!",
-  "falle": "Unvollständige Alternative: Genau das hat die Sowjetunion getan — die Lunochod-Rover von 1970 und 1973 trugen zwei in Frankreich gebaute Retroreflektoren auf den Mond, ohne amerikanische Beteiligung. Wenn unbemannte Sonden Retroreflektoren dorthin bringen können, ist das kein Gegenargument gegen die Apollo-Retroreflektoren — es ist der Beweis, dass Fahrzeuge dorthin gelangen.",
-  "gegenfrage": "Die sowjetischen Lunochod-Rover trugen ihre Retroreflektoren auf den Mond. Sind diese ebenfalls gefälscht — oder zeigen sie, dass Fahrzeuge tatsächlich dorthin gelangten? Und wenn beides stimmt: Was unterscheidet prinzipiell eine unbemannte von einer bemannten Mission?"
+  "falle": "Halb richtig: Roboter können das. Die sowjetischen Lunochod-Rover trugen 1970 und 1973 zwei in Frankreich gebaute Spiegel auf den Mond, vor den Augen der Welt.",
+  "gegenfrage": "Welche drei Raketen sollen das gewesen sein — und warum hat keine Nation ihre Starts, ihren Funk oder ihre Landungen bemerkt?"
  },
  {
   "id": "AU-03-QR01",
