@@ -4,7 +4,7 @@
   "au": 1,
   "quelle": "DIE FLACHE ERDE",
   "behauptung": "Wo ist die Krümmung? Ich stehe am Meer und sehe eine gerade Linie!",
-  "falle": "Naiver Empirismus: Die Erdkrümmung macht auf fünf Kilometer Distanz nur knapp zwei Meter aus — vom Strand aus sieht das bloße Auge davon nichts. Dass der Horizont überhaupt existiert und nicht unendlich weit reicht, ist selbst der Beweis.",
+  "falle": "Naiver Empirismus: Die Erdkrümmung macht auf fünf Kilometer Distanz nur knapp zwei Meter aus — vom Strand aus sieht das bloße Auge davon nichts. Dass der Horizont vom Strand aus nur fünf Kilometer entfernt ist und mit jedem Meter, den du höher steigst, weiter wegrückt, ist selbst der Beweis.",
   "gegenfrage": "Warum verschwindet ein großes Containerschiff am Horizont immer von unten nach oben — und warum holt auch das beste Fernglas den Rumpf nicht zurück?"
  },
  {
@@ -36,8 +36,8 @@
   "au": 1,
   "quelle": "DIE FLACHE ERDE",
   "behauptung": "Bob Knodel hat bewiesen, dass die Erde flach ist — kein Drift!",
-  "falle": "Faktenverdrehung: Knodels Ringlaser-Gyroskop maß bei seinem eigenen Experiment exakt fünfzehn Grad Drift pro Stunde — die Erdrotation, nicht die Kuppel. Das Experiment lief im Dokumentarfilm Behind the Curve und widerlegte seinen Käufer vor aller Augen.",
-  "gegenfrage": "Was hat Knodel nach diesem Ergebnis getan? (Er sagte: ‚We don't want to blow this.' Und begann, einen Fehler im Gerät zu suchen.)"
+  "falle": "Faktenverdrehung: Knodels Laser-Gyroskop maß bei seinem eigenen Experiment exakt fünfzehn Grad Drift pro Stunde — die Erdrotation, nicht die Kuppel. Das Experiment lief im Dokumentarfilm Behind the Curve und widerlegte seinen Käufer vor aller Augen.",
+  "gegenfrage": "Was hat Knodel nach diesem Ergebnis getan? (Er sagte: ‚We obviously were not willing to accept that.' Und begann, einen Fehler im Gerät zu suchen.)"
  },
  {
   "id": "AU-01-QR06",
@@ -52,7 +52,7 @@
   "au": 1,
   "quelle": "DIE FLACHE ERDE",
   "behauptung": "Eratosthenes hätte sein Ergebnis auch mit einer flachen Erde und einer lokalen Sonne erklären können!",
-  "falle": "Geometrie-Fehler: Für eine lokale Sonne über einer flachen Scheibe ergibt der gemessene Schattenwinkel von 7,2 Grad zwischen Alexandria und Syene eine Sonnenhöhe von rund sechs- bis siebentausend Kilometern. Diese Höhe ist dann von jedem Punkt der Scheibe verschieden messbar — und stimmt mit keiner einzigen gleichzeitigen Beobachtung aus einem dritten Standort überein.",
+  "falle": "Geometrie-Fehler: Für eine lokale Sonne über einer flachen Scheibe ergeben die Schatten von Alexandria und Syene eine Sonnenhöhe von rund sechs- bis siebentausend Kilometern, die Schatten von Rom und München aber nur von gut dreitausend. Dieselbe Sonne kann nicht in beiden Höhen hängen.",
   "gegenfrage": "Wenn die Sonne sechs- bis siebentausend Kilometer hoch über einer flachen Erde schwebt — warum geht sie dann jeden Abend unter, und warum bleibt sie dabei bis zuletzt gleich groß?"
  },
  {
@@ -68,8 +68,8 @@
   "au": 1,
   "quelle": "DIE FLACHE ERDE",
   "behauptung": "Das Bedford-Level-Experiment hat bewiesen, dass das Wasser flach ist!",
-  "falle": "Selektive Versionsauswahl: Rowbotham führte 1838 ein methodisch unkontrolliertes Experiment durch, das atmosphärische Refraktion ignorierte. Als Alfred Russel Wallace dasselbe Experiment 1870 mit korrekter Refraktionskorrektur wiederholte, maß er die erwartete Erdkrümmung — und der Schiedsrichter sprach ihm die Wette zu.",
-  "gegenfrage": "Warum akzeptieren Flacherd-Anhänger Rowbothams unkontrolliertes Experiment von 1838, aber nicht Wallaces kontrolliertes von 1870?"
+  "falle": "Selektive Versionsauswahl: Rowbotham führte 1839 ein methodisch unkontrolliertes Experiment durch, das Auge keine zwanzig Zentimeter über dem Wasser, ohne die Refraktion zu berücksichtigen. Als Alfred Russel Wallace den Versuch 1870 in gut vier Metern Höhe, mit drei gleich hohen Marken und eingerechneter Refraktion wiederholte, maß er die erwartete Erdkrümmung — und der Schiedsrichter sprach ihm die Wette zu.",
+  "gegenfrage": "Warum akzeptieren Flacherd-Anhänger Rowbothams unkontrolliertes Experiment von 1839, aber nicht Wallaces kontrolliertes von 1870?"
  },
  {
   "id": "AU-01-QR10",
