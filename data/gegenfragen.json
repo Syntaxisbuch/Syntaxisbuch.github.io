@@ -372,7 +372,7 @@
   "au": 5,
   "quelle": "DIE HOHL-ERDE",
   "behauptung": "Selbst große Köpfe wie Halley und Euler glaubten an eine hohle Erde.",
-  "falle": "Autoritätsentführung — und ein Mythos über den Mythos. Halley schlug 1692 ein Schalenmodell vor, um echte Rätsel (wandernde Magnetpole, Polarlichter) zu erklären — mit den Daten seiner Zeit, lange vor der Seismologie.",
+  "falle": "Autoritätsentführung — und ein Mythos über den Mythos. Halley schlug 1692 ein Schalenmodell vor, um ein echtes Rätsel zu erklären, die wandernden Magnetpole — mit den Daten seiner Zeit, lange vor der Seismologie.",
   "gegenfrage": "Glaubte Halley es, weil er die Erdbebenwellen lesen konnte — die es erst 250 Jahre später zu lesen gab — oder weil er sie noch nicht kannte?"
  },
  {
@@ -381,7 +381,7 @@
   "quelle": "DIE HOHL-ERDE",
   "behauptung": "Admiral Byrd flog 1947 ins Erdinnere und beschrieb es in seinem geheimen Tagebuch.",
   "falle": "Nachträgliche Mythenproduktion. Operation Highjump war eine reale Militärexpedition in die Antarktis; das „geheime Tagebuch\" mit der Agartha-Schilderung ist eine spätere Fälschung aus der Okkultszene, die einer echten Person heroischen Glanz anheftet.",
-  "gegenfrage": "Wenn das Tagebuch echt ist — warum taucht es erst Jahrzehnte nach Byrds Tod auf, und in welchem Marine-Archiv liegt das Original?"
+  "gegenfrage": "Wenn das Tagebuch echt ist — warum taucht es erst lange nach Byrds Tod auf, und in welchem Marine-Archiv liegt das Original?"
  },
  {
   "id": "AU-05-QR04",
@@ -396,8 +396,8 @@
   "au": 5,
   "quelle": "DIE HOHL-ERDE",
   "behauptung": "An den Polen gibt es Öffnungen — man sieht das schwarze Loch auf den Satellitenbildern.",
-  "falle": "Ein Bildartefakt, gelesen als Geografie. Der dunkle Fleck am Pol mancher Globalaufnahmen ist die Lücke, über die ein polnah umlaufender Satellit nie direkt hinwegfliegt — eine fehlende Kachel, kein Eingang.",
-  "gegenfrage": "Ist das ein Loch — oder die eine Stelle, die der Satellit nie überfliegt, sodass das Bild dort schlicht nichts zu zeigen hat?"
+  "falle": "Ein Bildartefakt, gelesen als Geografie. Der dunkle Fleck am Pol mancher Globalaufnahmen ist die Polarnacht, in der den Kameras das Licht fehlt, oder die Lücke, über die ein polnah umlaufender Satellit nie direkt hinwegfliegt — eine fehlende Kachel, kein Eingang.",
+  "gegenfrage": "Ist das ein Loch — oder eine Stelle, an der es dunkel war oder über die der Satellit nie fliegt, sodass das Bild dort schlicht nichts zu zeigen hat?"
  },
  {
   "id": "AU-05-QR06",
